@@ -8,4 +8,4 @@
 
 - DLC : `Dawnguard.esm` est master (nom d'un lieu). Toujours présent sur SE et AE.
 - Jeu : Skyrim Special Edition. Catégorie : *Quests and Adventures*. Contenu adulte : non.
-- Tags, parmi ceux que propose le formulaire : Quests, Map, ESL, Patches, Collectibles.
+- Tags : Quests, Plugins : Light, Skyrim Script Extender (SKSE), English, French, Quality of Life, Locations - World Map.

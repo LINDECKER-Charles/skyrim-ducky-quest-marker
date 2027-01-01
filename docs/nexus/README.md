@@ -1,6 +1,7 @@
 # Publication sur Nexus Mods
 
-La page n'existe pas encore. Ce dossier tient ce qui va dans chaque champ du formulaire.
+La page existe en brouillon, non publiée : <https://www.nexusmods.com/skyrimspecialedition/mods/207227>. Ce dossier
+tient ce qui va dans chaque champ du formulaire.
 
 | Fichier | Champ Nexus |
 |---|---|
@@ -21,8 +22,8 @@ prises en jeu.
 2. Rendre le dépôt public : la description affiche sa couverture depuis la branche `main` du dépôt.
 3. Dater la section `1.0.0` de `.github/CHANGELOG.md`, puis fusionner la branche dans `main` et pousser : la CI publie
    la release GitHub `v1.0.0` et son archive.
-4. Créer la page, y déposer l'archive **de cette release**, et remplir la déclaration de contenu du formulaire, exacte et
-   complète.
+4. Sur le brouillon, remplacer l'archive par celle **de cette release**, et remplir la déclaration de contenu du
+   formulaire, exacte et complète. Publier.
 5. Reporter l'adresse de la page et les identifiants dans `release/nexus.json`, poser le secret `NEXUS_API_KEY` dans
    l'environnement `nexus-mods`, puis la variable `NEXUS_PUBLISH=true` : les versions suivantes partent seules.
 
