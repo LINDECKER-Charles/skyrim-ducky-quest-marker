@@ -12,3 +12,6 @@ work/
 
 # Python bytecode
 __pycache__/
+
+# Archive built from dist/ for a release
+artifacts/

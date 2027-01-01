@@ -28,6 +28,9 @@ internal sealed record Workspace(string RepoRoot)
 
     public string ReleaseDirectory => Path.Combine(WorkDirectory, "release");
 
+    /// <summary>Git-ignored output of <c>package --from-dist</c>, the archive that CI publishes.</summary>
+    public string ArtifactsDirectory => Path.Combine(RepoRoot, "artifacts");
+
     /// <summary>Banner shown by the FOMOD installer.</summary>
     public string BannerPath => Path.Combine(RepoRoot, "docs", "images", "banner.png");
 

@@ -1,24 +1,30 @@
-using System.Text.RegularExpressions;
+using DuckyQuestMarkers.Verification;
 
 namespace DuckyQuestMarkers.Tests;
 
 /// <summary>The versioned mod folder is the one its verification report vouches for.</summary>
-public sealed partial class PublishedModTests
+public sealed class PublishedModTests
 {
     private static readonly Workspace Repository = Workspace.Locate();
+    private static readonly string Report = File.ReadAllText(Repository.VerificationReport);
 
     [Fact]
     public void DistHoldsExactlyTheVerifiedFiles()
     {
-        var report = File.ReadAllText(Repository.VerificationReport);
-        var verified = FileRow().Matches(report).Select(m => (m.Groups["path"].Value, m.Groups["sha"].Value));
+        var files = CommittedReport.VerifiedFiles(Report, Repository.DistDirectory);
 
-        Assert.Equal(ModLayout.Files, ShippedFile.In(Repository.DistDirectory).Select(f => f.RelativePath));
-        Assert.Equal(verified, ShippedFile.In(Repository.DistDirectory).Select(f => (f.RelativePath, f.Sha256)));
-        Assert.Contains($"{ModInfo.Name} {ModInfo.Version}", report, StringComparison.Ordinal);
-        Assert.DoesNotContain("ÉCHEC", report, StringComparison.Ordinal);
+        Assert.Equal(ModLayout.Files, files.Select(f => f.RelativePath));
     }
 
-    [GeneratedRegex(@"^\| `(?<path>[^`]+)` \| \d+ \| `(?<sha>[0-9A-F]{64})` \|\r?$", RegexOptions.Multiline)]
-    private static partial Regex FileRow();
+    [Theory]
+    [InlineData("10/10", "9/10")]
+    [InlineData(ModInfo.Name + " " + ModInfo.Version, ModInfo.Name + " 0.9.0")]
+    [InlineData("| `DuckyQuestMarkers.esp` |", "| `Renamed.esp` |")]
+    public void AReportThatDoesNotVouchForDistIsRefused(string original, string replacement)
+    {
+        var report = Report.Replace(original, replacement, StringComparison.Ordinal);
+
+        Assert.NotEqual(Report, report);
+        Assert.Throws<ModException>(() => CommittedReport.VerifiedFiles(report, Repository.DistDirectory));
+    }
 }

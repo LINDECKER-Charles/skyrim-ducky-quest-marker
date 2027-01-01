@@ -15,12 +15,19 @@ var recompile = new Option<bool>("--recompile")
 {
     Description = "Recompile les scripts même si dist/ contient des scripts issus des sources actuelles (le compilateur ne produit jamais deux fois les mêmes octets).",
 };
+var fromDist = new Option<bool>("--from-dist")
+{
+    Description = "Archive le dist/ commité dans artifacts/, sans le jeu ni World of Ducky : ses fichiers doivent être ceux de docs/verification.md.",
+};
 
 var root = new RootCommand("Construit Ducky Quest Markers : quêtes et marqueurs pour les canards de World of Ducky.");
 root.Options.Add(mo2Ini);
 root.Options.Add(worldOfDucky);
 
-void Verb(string name, string description, Action<ModBuilder, ParseResult> run, params Option[] options)
+ModBuilder Builder(ParseResult parse) =>
+    new(Workspace.Locate(), ModEnvironment.Resolve(parse.GetValue(mo2Ini), parse.GetValue(worldOfDucky)));
+
+void Verb(string name, string description, Action<ParseResult> run, params Option[] options)
 {
     var command = new Command(name, description);
     foreach (var option in options)
@@ -32,7 +39,7 @@ void Verb(string name, string description, Action<ModBuilder, ParseResult> run, 
     {
         try
         {
-            run(new ModBuilder(Workspace.Locate(), ModEnvironment.Resolve(parse.GetValue(mo2Ini), parse.GetValue(worldOfDucky))), parse);
+            run(parse);
             return 0;
         }
         catch (ModException ex)
@@ -44,9 +51,22 @@ void Verb(string name, string description, Action<ModBuilder, ParseResult> run, 
     root.Subcommands.Add(command);
 }
 
-Verb("build", "Génère le mod, le vérifie puis le publie dans dist/ avec docs/verification.md.", (b, parse) => b.Build(parse.GetValue(recompile)), recompile);
-Verb("verify", "Revérifie dist/ contre les fichiers installés, sans rien écrire.", (b, _) => b.VerifyPublished());
-Verb("package", "Revérifie dist/ puis écrit l'archive dans work/release/.", (b, _) => b.Package());
-Verb("deploy", "Revérifie dist/ puis le copie dans son dossier de mod MO2, sans l'activer.", (b, _) => b.Deploy());
+Verb("build", "Génère le mod, le vérifie puis le publie dans dist/ avec docs/verification.md.", parse => Builder(parse).Build(parse.GetValue(recompile)), recompile);
+Verb("verify", "Revérifie dist/ contre les fichiers installés, sans rien écrire.", parse => Builder(parse).VerifyPublished());
+Verb("package", "Revérifie dist/ puis écrit l'archive dans work/release/.", Package, fromDist);
+Verb("deploy", "Revérifie dist/ puis le copie dans son dossier de mod MO2, sans l'activer.", parse => Builder(parse).Deploy());
+Verb("version", "Affiche la version du mod, source unique du nom de l'archive, du tag et de la version Nexus.", _ => Console.WriteLine(ModInfo.Version));
+
+void Package(ParseResult parse)
+{
+    if (parse.GetValue(fromDist))
+    {
+        ModBuilder.PackageFromDist(Workspace.Locate());
+    }
+    else
+    {
+        Builder(parse).Package();
+    }
+}
 
 return root.Parse(args).Invoke();

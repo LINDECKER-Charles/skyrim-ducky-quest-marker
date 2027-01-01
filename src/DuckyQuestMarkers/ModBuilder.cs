@@ -52,17 +52,32 @@ internal sealed class ModBuilder(Workspace workspace, ModEnvironment environment
         return result.Passed ? result : throw new ModException("dist/ ne passe pas la vérification.");
     }
 
-    public void Package()
+    public void Package() => WriteArchive(workspace, VerifyPublished().Files, workspace.ReleaseDirectory);
+
+    /// <summary>
+    /// Archive of the committed <c>dist/</c>, without the game nor World of Ducky: the files must be those of the
+    /// committed verification report.
+    /// </summary>
+    public static void PackageFromDist(Workspace workspace)
     {
-        var result = VerifyPublished();
+        var files = CommittedReport.VerifiedFiles(File.ReadAllText(workspace.VerificationReport), workspace.DistDirectory);
+        Directories.Recreate(workspace.ArtifactsDirectory);
+        WriteArchive(workspace, files, workspace.ArtifactsDirectory);
+    }
+
+    private static void WriteArchive(Workspace workspace, IReadOnlyList<ShippedFile> files, string directory)
+    {
         if (!File.Exists(workspace.BannerPath))
         {
             throw new ModException($"{workspace.BannerPath} absent : bannière de l'installeur.");
         }
 
         Log.Step("Archive");
-        var archive = Path.Combine(workspace.ReleaseDirectory, ReleasePackager.ArchiveFileName);
-        var sha256 = ReleasePackager.Write(workspace.DistDirectory, result.Files, File.ReadAllBytes(workspace.BannerPath), archive);
+        var archive = Path.Combine(directory, ReleasePackager.ArchiveFileName);
+        var sha256 = ReleasePackager.Write(workspace.DistDirectory, files, File.ReadAllBytes(workspace.BannerPath), archive);
+
+        // Format of sha256sum --check: lower case, two spaces, line feed.
+        File.WriteAllText(Path.Combine(directory, "SHA256SUMS.txt"), $"{sha256.ToLowerInvariant()}  {ReleasePackager.ArchiveFileName}\n");
         Log.Ok($"{archive} ({new FileInfo(archive).Length:N0} octets, SHA-256 {sha256})");
     }
 
