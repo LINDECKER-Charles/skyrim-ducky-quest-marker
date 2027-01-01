@@ -99,4 +99,5 @@ four Papyrus scripts are in [`src/Papyrus`](src/Papyrus). Details: [docs/TECHNIC
 ## License and credits
 
 [GPL-3.0-or-later](LICENSE) for this repository. World of Ducky is the work of treboy; none of its files are here. The
-credits of the pictures are in [docs/images/CREDITS.md](docs/images/CREDITS.md).
+pictures show content of Skyrim, of World of Ducky and of the authors of its models: it stays theirs, see
+[docs/images/CREDITS.md](docs/images/CREDITS.md).

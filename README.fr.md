@@ -105,4 +105,5 @@ anglais).
 ## Licence et crédits
 
 [GPL-3.0-or-later](LICENSE) pour ce dépôt. World of Ducky est l'œuvre de treboy ; aucun de ses fichiers n'est ici. Les
-crédits des images sont dans [docs/images/CREDITS.md](docs/images/CREDITS.md).
+images montrent du contenu de Skyrim, de World of Ducky et des auteurs de ses modèles : il reste le leur, voir
+[docs/images/CREDITS.md](docs/images/CREDITS.md).
