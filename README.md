@@ -1,0 +1,2 @@
+# skyrim-ducky-quest-marker
+
