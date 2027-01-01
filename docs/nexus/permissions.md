@@ -5,14 +5,15 @@
 L'archive ne contient aucun fichier de World of Ducky ni aucune copie de ses enregistrements : le plugin les désigne par
 FormID. Les images montrent ses canards, rendus depuis ses modèles.
 
-Page de World of Ducky (144138, mise en ligne par daedaddy, créée par treboy et dae), relue le 2027-01-01. Ses deux
-textes ne disent pas la même chose :
+Page de World of Ducky (144138, créée par treboy et dae), relue le 2027-01-01. Ses deux textes ne disent pas la même
+chose :
 
 | Où | Ce qui est écrit |
 |---|---|
 | Description | « any further patches are up to the community. as long as the patch requires this mod, do whatever you want. ports to other languages and platforms are also allowed. » |
 | Onglet des permissions, modification | « You must get permission from me before you are allowed to modify my files to improve it » |
 | Onglet des permissions, assets | « You must get permission from me before you are allowed to use any of the assets in this file » |
+| Onglet des permissions, versions parallèles | « You must ask me before using my files to create forks/parallel versions. » |
 | Onglet des permissions, points de don | « You are not allowed to earn Donation Points for your mods if they use my assets » |
 
 Ce mod exige l'original et n'en livre rien : il entre dans ce que permet la description. Restent au choix du mainteneur
