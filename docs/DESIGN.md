@@ -7,8 +7,8 @@ nouvelle.
 
 - Suivre la position des canards de World of Ducky par des marqueurs **et de vraies quêtes**, sur le modèle de
   Skyshards Quest Markers.
-- **Plusieurs quêtes d'environ quatre canards, groupées par thème** : 44 canards dans une seule quête seraient
-  illisibles.
+- **Plusieurs quêtes de quatre canards, groupées par thème**, parce qu'il y en a beaucoup. Le nombre est donné en
+  exemple.
 - Un MCM pour **cocher les quêtes à afficher**, avec un **mode sans quête**.
 - Reprendre les textes de la version de World of Ducky **installée**, comme pour Skyshards.
 - Une **option, désactivée par défaut**, pour que les canards ne soient plus verrouillés dans l'inventaire.
@@ -28,6 +28,12 @@ ouverts.
 | Les noms des canards et des lieux passent par des alias, pas par du texte | Ils suivent la traduction installée sans reconstruire le mod. |
 | Aucun enregistrement de World of Ducky remplacé | Compatible avec ses mises à jour, ses traductions et ses patchs. Contrepartie : le verrou se lève par script. |
 | SKSE et SkyUI obligatoires | Le choix des quêtes est le cœur du mod. `GetName`, de SKSE, donne au menu les noms installés. |
+| Un canard laissé quelque part n'est reverrouillé qu'une fois ramassé | Remplir son alias sur place lui rendrait le marqueur d'origine. Trouvé à la relecture des scripts. |
+| Masquer les marqueurs d'origine retire la quête de World of Ducky du journal | Le journal ne liste que les quêtes qui ont un objectif affiché. Si l'option est encore active au dernier canard, cette quête n'apparaît jamais parmi les terminées. Le menu le signale. |
+| Aides du menu tenues en deux lignes | La zone d'aide de SkyUI fait 630 px de large. |
+| Ducky est annoncé près de Rivebois | Il est aux pierres gardiennes, pour lesquelles le jeu n'a aucun lieu utilisable. De même, les canards des quais de Vendeaume sont annoncés près de la ville, pas de la ferme voisine. Le marqueur, lui, suit le canard. |
+
+Les lieux sont dans les propriétés d'un script, donc figés dans les sauvegardes à partir de la première version publiée.
 
 ## Alternatives écartées
 
@@ -39,4 +45,4 @@ ouverts.
 
 ## Essais en jeu
 
-Aucun à ce jour. Les contrôles de `docs/verification.md` portent sur les fichiers.
+Aucun à ce jour. La liste à dérouler est dans [nexus/README.md](nexus/README.md). Les contrôles de `docs/verification.md` portent sur les fichiers.
