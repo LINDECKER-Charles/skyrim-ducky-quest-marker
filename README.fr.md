@@ -55,8 +55,8 @@ Les changements s'appliquent à la fermeture du menu. Ils sont enregistrés avec
 | Masquer les marqueurs d'origine | Désactivé par défaut. Retire du journal la quête de World of Ducky : seules les quêtes cochées ici affichent des marqueurs. |
 | Quêtes affichées | Une case par quête, avec son compte. Une quête finie indique *Terminée*. |
 
-La page **Canards** liste les 44 canards par quête. Un canard encore à trouver indique le lieu où il attend, ou le lieu
-nommé le plus proche.
+La page **Canards** liste les 44 canards par quête. Un canard encore à trouver indique le lieu où il attend, ou un lieu
+connu à proximité.
 
 ## Langues
 

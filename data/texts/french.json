@@ -84,6 +84,6 @@
     "QuestInfo": "Coché : la quête est dans votre journal, avec un marqueur sur la carte et la boussole pour chaque canard restant. Appliqué à la fermeture du menu.",
     "Completed": "Terminée",
     "FoundState": "Trouvé",
-    "DuckInfo": "Un canard restant affiche le lieu où il attend, ou le lieu connu le plus proche."
+    "DuckInfo": "Un canard encore à trouver indique le lieu où il attend, ou un lieu connu à proximité."
   }
 }

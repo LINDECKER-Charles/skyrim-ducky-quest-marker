@@ -84,6 +84,6 @@
     "QuestInfo": "Ticked: the quest is in your journal, with a map and compass marker on each duck still to find. Applied when you close the menu.",
     "Completed": "Completed",
     "FoundState": "Found",
-    "DuckInfo": "A duck still to find shows the place where it waits, or the nearest named place."
+    "DuckInfo": "A duck still to find shows the place where it waits, or a well-known place nearby."
   }
 }

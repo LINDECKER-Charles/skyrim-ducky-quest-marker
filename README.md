@@ -52,8 +52,8 @@ Changes apply when you close the menu. They are saved with your game.
 | Hide the original markers | Off by default. Takes World of Ducky's quest out of the journal, so that only the quests ticked here show markers. |
 | Quests shown | One box per quest, with its count. A finished quest reads *Completed*. |
 
-The **Ducks** page lists the 44 ducks by quest. A duck still to find shows the place where it waits, or the nearest
-named place.
+The **Ducks** page lists the 44 ducks by quest. A duck still to find shows the place where it waits, or a
+well-known place nearby.
 
 ## Languages
 
