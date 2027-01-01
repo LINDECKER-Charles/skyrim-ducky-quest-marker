@@ -13,6 +13,11 @@ nouvelle.
 - Reprendre les textes de la version de World of Ducky **installée**, comme pour Skyshards.
 - Une **option, désactivée par défaut**, pour que les canards ne soient plus verrouillés dans l'inventaire.
 
+### Publication (2027-01-01)
+
+- Publier d'abord une **0.1.0 sur GitHub**. Elle deviendra la **1.0.0 une fois testée en jeu et validée**.
+- La page Nexus attendra, beaucoup plus tard.
+
 ## Choix de réalisation
 
 Faits pendant le développement pour répondre à ces demandes. Ils n'ont pas été arbitrés par le mainteneur et restent

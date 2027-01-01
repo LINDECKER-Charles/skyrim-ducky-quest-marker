@@ -11,6 +11,9 @@ Skyrim Special Edition. Les 44 canards à collectionner sont répartis en 11 qu�
 quête dans le menu : elle entre dans votre journal, avec un marqueur sur la carte et la boussole pour chaque canard
 encore à trouver.
 
+> **Version 0.1.0, pas encore testée en jeu.** Ses fichiers sont contrôlés, son comportement en partie ne l'est pas.
+> Gardez une sauvegarde d'avant l'installation. La version 1.0.0 suivra ces essais.
+
 ## Fonctionnalités
 
 - 11 quêtes de 4 canards, affichées ou masquées une par une.
@@ -36,7 +39,8 @@ Le plugin est léger (drapeau ESL) : il n'occupe pas d'emplacement de plugin ord
 
 ## Installation
 
-1. Installez World of Ducky, puis l'archive de ce mod, avec MO2 ou Vortex.
+1. Installez World of Ducky, puis l'archive de la [dernière version](https://github.com/LINDECKER-Charles/skyrim-ducky-quest-marker/releases/latest),
+   avec MO2 ou Vortex.
 2. Activez `DuckyQuestMarkers.esp` et chargez-le **après** `World of Ducky.esp`, son master. LOOT le place ainsi.
 3. En jeu, ouvrez le menu de configuration des mods, **Ducky Quest Markers**, et cochez les quêtes voulues.
 

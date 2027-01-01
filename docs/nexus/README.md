@@ -18,10 +18,12 @@ prises en jeu.
 
 ## Avant la première publication
 
-1. Essai en jeu, liste ci-dessous.
-2. Rendre le dépôt public : la description affiche sa couverture depuis la branche `main` du dépôt.
-3. Dater la section `1.0.0` de `.github/CHANGELOG.md`, puis fusionner la branche dans `main` et pousser : la CI publie
-   la release GitHub `v1.0.0` et son archive.
+La 0.1.0 n'est publiée que sur GitHub. La page Nexus attend la 1.0.0.
+
+1. Essai en jeu, liste ci-dessous, et corrections éventuelles.
+2. Passer `ModInfo.Version` et `DuckyQM_Tracker.Version()` à `1.0.0`, puis `build`.
+3. Dater une section `1.0.0` dans `.github/CHANGELOG.md`, retirer l'avertissement des deux README, puis fusionner dans
+   `main` : la CI publie la release GitHub `v1.0.0` et son archive.
 4. Sur le brouillon, remplacer l'archive par celle **de cette release**, et remplir la déclaration de contenu du
    formulaire, exacte et complète. Publier.
 5. Reporter l'adresse de la page et les identifiants dans `release/nexus.json`, poser le secret `NEXUS_API_KEY` dans
