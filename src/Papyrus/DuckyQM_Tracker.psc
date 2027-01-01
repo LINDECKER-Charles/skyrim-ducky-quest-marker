@@ -52,6 +52,7 @@ Bool[] freed
 Bool taleObjectiveHidden
 Bool welcomed
 Bool scanPending
+Int taleTries
 Bool busy
 
 ; Texts of the MCM, read outside the menu: each comes from a native call that may wait for the next frame.
@@ -80,10 +81,14 @@ Function OnGameLoaded()
 	RegisterForSingleUpdate(5.0)
 EndFunction
 
-; Called by DuckyQM_DuckAlias. The delay lets World of Ducky start its own quest on the first duck.
+; Called by DuckyQM_DuckAlias. The delay lets World of Ducky start its own quest on the first duck. A duck unlocked
+; earlier and picked up again may have to be locked again.
 Function OnDuckTaken(Int aiDuck)
 	If !found[aiDuck]
 		found[aiDuck] = True
+		taleTries = 10
+		RegisterForSingleUpdate(1.0)
+	ElseIf freed[aiDuck]
 		RegisterForSingleUpdate(1.0)
 	EndIf
 EndFunction
@@ -109,13 +114,22 @@ Event OnUpdate()
 	ApplyTaleOptions()
 
 	If !welcomed
-		welcomed = True
-		If TotalFound() < found.Length && !AnyQuestWanted()
-			WelcomeMessage.Show()
-		EndIf
+		Welcome()
 	EndIf
 	busy = False
 EndEvent
+
+; Points to the MCM once. The introduction of a new game hides the HUD and disables the menus: the message waits.
+Function Welcome()
+	If TotalFound() == found.Length || AnyQuestWanted()
+		welcomed = True
+	ElseIf Game.IsMenuControlsEnabled()
+		welcomed = True
+		WelcomeMessage.Show()
+	Else
+		RegisterForSingleUpdate(10.0)
+	EndIf
+EndFunction
 
 ; Version of the mod, checked against the generator by the build.
 String Function Version()
@@ -288,22 +302,25 @@ EndFunction
 ; Only the aliases of ducks already found are emptied: the others carry the original markers. Once all ducks are found,
 ; World of Ducky stops its quest, which empties them all.
 Function ApplyTaleOptions()
-	If !DuckyTale || !DuckyTale.IsRunning()
+	If !DuckyTale
 		Return
 	EndIf
+	If !DuckyTale.IsRunning()
+		; The first duck starts that quest, which takes a while when many scripts run.
+		If taleTries > 0 && !DuckyTale.IsCompleted()
+			taleTries -= 1
+			RegisterForSingleUpdate(2.0)
+		EndIf
+		Return
+	EndIf
+	taleTries = 0
 
+	; Read once: the MCM may change it during the loop, and schedules another pass when it does.
+	Bool unlock = ducksUnlocked
 	Int i = 0
 	While i < Ducks.Length
-		If found[i] && Ducks[i] && freed[i] != ducksUnlocked
-			ReferenceAlias lock = DuckyTale.GetAlias(TaleAliases[i]) As ReferenceAlias
-			If lock
-				If ducksUnlocked
-					lock.Clear()
-				Else
-					lock.ForceRefTo(Ducks[i])
-				EndIf
-			EndIf
-			freed[i] = ducksUnlocked
+		If found[i] && Ducks[i] && freed[i] != unlock
+			ApplyLock(i, unlock)
 		EndIf
 		i += 1
 	EndWhile
@@ -315,6 +332,23 @@ Function ApplyTaleOptions()
 		DuckyTale.SetObjectiveDisplayed(0, True, True)
 		taleObjectiveHidden = False
 	EndIf
+EndFunction
+
+; A duck left somewhere is only locked again once picked up: its alias would put the original marker back on it.
+Function ApplyLock(Int aiDuck, Bool abUnlock)
+	If !abUnlock && Game.GetPlayer().GetItemCount(Ducks[aiDuck].GetBaseObject()) == 0
+		Return
+	EndIf
+
+	ReferenceAlias lock = DuckyTale.GetAlias(TaleAliases[aiDuck]) As ReferenceAlias
+	If lock
+		If abUnlock
+			lock.Clear()
+		Else
+			lock.ForceRefTo(Ducks[aiDuck])
+		EndIf
+	EndIf
+	freed[aiDuck] = abUnlock
 EndFunction
 
 ; ---------------------------------------------------------------------------------------------------------------------
