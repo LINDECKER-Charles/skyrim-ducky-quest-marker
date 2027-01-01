@@ -32,6 +32,10 @@ prises en jeu.
 - [ ] Décocher la quête, puis la recocher : elle quitte le journal, revient, garde le canard trouvé.
 - [ ] Mode sans quête, puis retour : mêmes quêtes qu'avant.
 - [ ] Canards retirables : poser un canard, désactiver l'option, le ramasser : il est de nouveau verrouillé.
+- [ ] Canards retirables, puis désactiver l'option avec des canards dans l'inventaire : impossible de les poser.
+- [ ] Premier canard de la partie avec les deux options déjà cochées : elles s'appliquent en quelques secondes.
+- [ ] « Afficher toutes les quêtes » : la file de messages à l'écran reste supportable.
+- [ ] Nouvelle partie : le message d'accueil attend la fin de l'introduction.
 - [ ] Marqueurs d'origine masqués, puis remis.
 - [ ] Sauvegarde qui a déjà des canards : le compte du menu est celui de World of Ducky.
 - [ ] Finir une quête (console : `player.moveto <référence du canard>` pour aller vite) : elle passe dans les quêtes

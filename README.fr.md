@@ -15,7 +15,8 @@ encore à trouver.
 
 - 11 quêtes de 4 canards, affichées ou masquées une par une.
 - Un objectif et un marqueur par canard. Les deux partent dès que vous ramassez le canard.
-- Mode sans quête : un interrupteur retire du journal toutes les quêtes de ce mod. Les canards restent comptés.
+- Mode sans quête : un interrupteur retire du journal les quêtes de ce mod encore en cours. Les canards restent
+  comptés.
 - Une page qui liste les 44 canards, chacun avec le lieu où il attend ou *Trouvé*.
 - Option, désactivée par défaut : les canards collectés peuvent quitter l'inventaire.
 - Option, désactivée par défaut : masquer les marqueurs de la quête de World of Ducky, qui montre tous les canards à la
@@ -39,7 +40,8 @@ Le plugin est léger (drapeau ESL) : il n'occupe pas d'emplacement de plugin ord
 2. Activez `DuckyQuestMarkers.esp` et chargez-le **après** `World of Ducky.esp`, son master. LOOT le place ainsi.
 3. En jeu, ouvrez le menu de configuration des mods, **Ducky Quest Markers**, et cochez les quêtes voulues.
 
-Aucune quête n'est cochée au départ. Quelques secondes après le premier chargement, un message renvoie au menu.
+Aucune quête n'est cochée au départ. Quelques secondes après le premier chargement, ou dès que l'introduction d'une
+nouvelle partie vous rend les commandes, un message renvoie au menu.
 
 ## Le menu
 
@@ -47,10 +49,10 @@ Les changements s'appliquent à la fermeture du menu. Ils sont enregistrés avec
 
 | Page Quêtes | Effet |
 |---|---|
-| Quêtes et marqueurs | Activé par défaut. Désactivé : mode sans quête, toutes les quêtes de ce mod quittent le journal. Vos choix sont gardés. |
+| Quêtes et marqueurs | Activé par défaut. Désactivé : mode sans quête, les quêtes de ce mod encore en cours quittent le journal. Vos choix sont gardés. |
 | Afficher toutes les quêtes, Masquer toutes les quêtes | Coche ou décoche les 11 quêtes. |
-| Canards trouvés retirables | Désactivé par défaut. World of Ducky verrouille les canards dans l'inventaire tant qu'ils ne sont pas tous trouvés. Activé : posez, rangez ou exposez ceux que vous avez. Désactivé de nouveau : ils sont reverrouillés, où qu'ils soient. |
-| Masquer les marqueurs d'origine | Désactivé par défaut. Masque l'objectif de la quête de World of Ducky : seules les quêtes cochées ici affichent des marqueurs. |
+| Canards trouvés retirables | Désactivé par défaut. World of Ducky verrouille les canards dans l'inventaire tant qu'ils ne sont pas tous trouvés. Activé : posez, rangez ou exposez ceux que vous avez. Désactivé de nouveau : ceux que vous portez sont reverrouillés, les autres quand vous les ramassez. |
+| Masquer les marqueurs d'origine | Désactivé par défaut. Retire du journal la quête de World of Ducky : seules les quêtes cochées ici affichent des marqueurs. |
 | Quêtes affichées | Une case par quête, avec son compte. Une quête finie indique *Terminée*. |
 
 La page **Canards** liste les 44 canards par quête. Un canard encore à trouver indique le lieu où il attend, ou le lieu
@@ -78,6 +80,9 @@ Pour en ajouter une : [CONTRIBUTING](.github/CONTRIBUTING.md) (en anglais).
   quêtes à la fois tiennent.
 - Un canard collecté puis perdu avant l'installation de ce mod peut compter comme à trouver si un autre mod a désactivé
   les marqueurs de World of Ducky.
+- Tant que *Masquer les marqueurs d'origine* est activé, la quête de World of Ducky n'est pas dans le journal. S'il l'est
+  encore au dernier canard, elle n'apparaîtra pas parmi les quêtes terminées. La collection et ses récompenses ne
+  changent pas.
 - Comme pour tout mod à scripts, la désinstallation en cours de partie est déconseillée. Si vous le faites, désactivez
   d'abord *Canards trouvés retirables*.
 

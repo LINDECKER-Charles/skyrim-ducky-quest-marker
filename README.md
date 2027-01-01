@@ -14,7 +14,7 @@ enters your journal, with a map and compass marker on each duck still to find.
 
 - 11 quests of 4 ducks, each shown or hidden on its own.
 - One objective and one marker per duck. Both go as soon as you pick the duck up.
-- No-quest mode: one switch takes every quest of this mod out of the journal. Ducks are still counted.
+- No-quest mode: one switch takes every unfinished quest of this mod out of the journal. Ducks are still counted.
 - A page listing the 44 ducks, each with the place where it waits or *Found*.
 - Option, off by default: the ducks you have collected can leave your inventory.
 - Option, off by default: hide the markers of World of Ducky's own quest, which marks all the ducks at once.
@@ -37,7 +37,8 @@ The plugin is light (ESL flag): it takes no regular plugin slot.
 2. Enable `DuckyQuestMarkers.esp` and load it **after** `World of Ducky.esp`, its master. LOOT sorts it that way.
 3. In game, open the mod configuration menu, **Ducky Quest Markers**, and tick the quests you want.
 
-No quest is ticked at first. A few seconds after the first load, a message points to the menu.
+No quest is ticked at first. A few seconds after the first load, or once the introduction of a new game gives you the controls, a
+message points to the menu.
 
 ## The menu
 
@@ -45,10 +46,10 @@ Changes apply when you close the menu. They are saved with your game.
 
 | Quests page | Effect |
 |---|---|
-| Quests and markers | On by default. Off: no-quest mode, every quest of this mod leaves the journal. Your ticks are kept. |
+| Quests and markers | On by default. Off: no-quest mode, every unfinished quest of this mod leaves the journal. Your ticks are kept. |
 | Show every quest, Hide every quest | Ticks or unticks the 11 quests. |
-| Collected ducks can be removed | Off by default. World of Ducky locks the ducks in your inventory until all are found. On: drop, store or display the ones you have. Off again: they are locked again, wherever they are. |
-| Hide the original markers | Off by default. Hides the objective of World of Ducky's quest, so that only the quests ticked here show markers. |
+| Collected ducks can be removed | Off by default. World of Ducky locks the ducks in your inventory until all are found. On: drop, store or display the ones you have. Off again: the ones you carry are locked, the others once you pick them up. |
+| Hide the original markers | Off by default. Takes World of Ducky's quest out of the journal, so that only the quests ticked here show markers. |
 | Quests shown | One box per quest, with its count. A finished quest reads *Completed*. |
 
 The **Ducks** page lists the 44 ducks by quest. A duck still to find shows the place where it waits, or the nearest
@@ -75,6 +76,8 @@ To add one: [CONTRIBUTING](.github/CONTRIBUTING.md).
 - The compass shows at most 16 quest markers at once, an engine limit; the map shows them all. Four quests at a time fit.
 - A duck already collected and then lost before this mod was installed can count as still to find if another mod
   disabled the markers of World of Ducky.
+- While *Hide the original markers* is on, World of Ducky's quest is not in the journal. If it is still on when you find
+  the last duck, that quest will not appear among the completed ones. The collection and its rewards do not change.
 - As with any mod that has scripts, uninstalling in the middle of a playthrough is not recommended. If you do, turn
   *Collected ducks can be removed* off first.
 

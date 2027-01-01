@@ -42,9 +42,11 @@ object*, which locks them in the inventory and feeds its single objective.
 - **Found**: the duck's marker is disabled, or the duck is in the inventory, or the quest is completed. From then on
   the duck is found for good, whatever happens to it. Markers are trusted only if no more of them are disabled than
   World of Ducky counted: beyond that, another mod disabled them.
-- **Unlock**: `Clear()` on the aliases of the ducks already found; `ForceRefTo()` to lock them again. The aliases of the
-  other ducks stay, for the original markers.
-- **Hide the original markers**: hides the objective of its quest.
+- **Unlock**: `Clear()` on the aliases of the ducks already found; `ForceRefTo()` to lock them again, only
+  for a duck the player carries: filled for a duck left at home, the alias would put the original marker back on it. The
+  aliases of the ducks still to find stay, for the original markers.
+- **Hide the original markers**: hides the objective of its quest. The journal only lists quests with a displayed
+  objective, so the quest leaves it too.
 
 ## One pass for everything
 
