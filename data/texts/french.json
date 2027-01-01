@@ -1,0 +1,89 @@
+{
+  "objectives": {
+    "in": "Trouver {duck} ({place})",
+    "near": "Trouver {duck} (aux alentours : {place})"
+  },
+  "welcome": "Ducky Quest Markers : choisissez vos quêtes de canards dans le menu de configuration des mods.",
+  "themes": {
+    "clans": {
+      "title": "Canards : clans et écus",
+      "started": "Guerriers-nés, Grisetoison, Roncenoir, Sang-d'Argent : les grandes familles de Bordeciel ne sont d'accord sur rien, sauf pour garder un canard à la maison. Je devrais leur rendre visite.",
+      "completed": "J'ai réuni les quatre canards des grands clans. Ils s'entendent mieux que leurs propriétaires."
+    },
+    "war": {
+      "title": "Canards : guerre et empire",
+      "started": "La Légion, les Sombrages, le Thalmor et le Penitus Oculatus ont chacun un canard dans leur camp. En pleine guerre, personne ne remarquera leur absence.",
+      "completed": "J'ai réuni les quatre canards de la guerre. La paix, enfin, du moins dans mon sac."
+    },
+    "court": {
+      "title": "Canards : couronne et cour",
+      "started": "Un roi, un noble, un barde et une couronne d'un autre âge : certains canards aiment clairement la haute société.",
+      "completed": "J'ai réuni les quatre canards de la cour. J'attends toujours mon titre."
+    },
+    "shadows": {
+      "title": "Canards : lames de l'ombre",
+      "started": "Des tueurs, des voleurs et pire encore : ces quatre canards vivent dans l'ombre, près de ceux qui n'aiment pas qu'on les trouve.",
+      "completed": "J'ai réuni les quatre canards de l'ombre. Aucun ne m'a entendu venir."
+    },
+    "hunters": {
+      "title": "Canards : chasseurs de monstres",
+      "started": "Garde de l'aube, Vigiles, Main d'argent, Lames : là où l'on chasse les monstres, un canard monte la garde.",
+      "completed": "J'ai réuni les quatre chasseurs de monstres. La nuit a intérêt à bien se tenir."
+    },
+    "night": {
+      "title": "Canards : créatures de la nuit",
+      "started": "Un vampire, un loup-garou, une harfreuse et une sorcière. Quatre canards que je préférerais ne pas croiser après le coucher du soleil, et pourtant j'y vais.",
+      "completed": "J'ai réuni les quatre créatures de la nuit. Une seule morsure, c'est honorable."
+    },
+    "lore": {
+      "title": "Canards : magie et savoir",
+      "started": "Des érudits, des mages et des moines ont recueilli quatre canards. Reste à savoir qui instruit qui.",
+      "completed": "J'ai réuni les quatre canards de la magie et du savoir. Ils savent beaucoup de choses et en disent très peu."
+    },
+    "peoples": {
+      "title": "Canards : peuples de Tamriel",
+      "started": "Quatre canards sont venus de loin jusqu'en Bordeciel : du désert d'Alik'r, de Morrowind, des forteresses orques et de l'île de Solstheim.",
+      "completed": "J'ai réuni les quatre voyageurs. Ils ont vu plus de Tamriel que moi."
+    },
+    "sea": {
+      "title": "Canards : quais et pleine mer",
+      "started": "Des pirates, des marchands, des contrebandiers et un horqueur : dès qu'il y a de l'eau ou de la marchandise, un canard n'est jamais loin.",
+      "completed": "J'ai réuni les quatre canards des quais. Mon sac sent le poisson."
+    },
+    "outcasts": {
+      "title": "Canards : parias",
+      "started": "Le malade, le cannibale, le Parjure et le cultiste. Personne ne veut de ces quatre canards : raison de plus pour aller les chercher.",
+      "completed": "J'ai réuni les quatre parias. Ils ont un foyer, maintenant."
+    },
+    "wilds": {
+      "title": "Canards : terres sauvages",
+      "started": "Loin des villes, quatre canards vivent dans les bois et les montagnes de Bordeciel. Une bonne raison d'aller se promener.",
+      "completed": "J'ai réuni les quatre canards des terres sauvages. Les bois sont plus calmes sans eux."
+    }
+  },
+  "menu": {
+    "PageQuests": "Quêtes",
+    "PageDucks": "Canards",
+    "NotReady": "Comptage des canards... Fermez le menu et revenez dans quelques secondes.",
+    "HeaderQuestMode": "Quêtes de canards",
+    "QuestMode": "Quêtes et marqueurs",
+    "QuestModeInfo": "Décoché : mode sans quête. Toutes les quêtes de ce mod quittent le journal, avec leurs marqueurs. Vos choix sont conservés et la page Canards continue de compter vos trouvailles.",
+    "TrackAll": "Afficher toutes les quêtes",
+    "TrackAllInfo": "Coche les onze quêtes. Chaque canard restant reçoit son marqueur.",
+    "TrackNone": "Masquer toutes les quêtes",
+    "TrackNoneInfo": "Décoche les onze quêtes.",
+    "HeaderTale": "World of Ducky",
+    "Unlock": "Canards trouvés retirables",
+    "UnlockInfo": "World of Ducky bloque les canards dans l'inventaire tant qu'ils ne sont pas tous trouvés. Coché : vous pouvez poser, ranger ou exposer ceux que vous avez. Ils comptent toujours dans la collection.",
+    "HideTale": "Masquer les marqueurs d'origine",
+    "HideTaleInfo": "La quête de World of Ducky marque tous les canards à la fois. Coché : son objectif est masqué et seules les quêtes cochées ici affichent des marqueurs. La collection et ses récompenses ne changent pas.",
+    "HeaderStatus": "Collection",
+    "Found": "Canards trouvés",
+    "Version": "Version",
+    "HeaderQuests": "Quêtes affichées",
+    "QuestInfo": "Coché : la quête est dans votre journal, avec un marqueur sur la carte et la boussole pour chaque canard restant. Appliqué à la fermeture du menu.",
+    "Completed": "Terminée",
+    "FoundState": "Trouvé",
+    "DuckInfo": "Un canard restant affiche le lieu où il attend, ou le lieu connu le plus proche."
+  }
+}

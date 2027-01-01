@@ -1,0 +1,89 @@
+{
+  "objectives": {
+    "in": "Find {duck} in {place}",
+    "near": "Find {duck} near {place}"
+  },
+  "welcome": "Ducky Quest Markers: pick your duck quests in the mod configuration menu.",
+  "themes": {
+    "clans": {
+      "title": "Duckies: Clans and Coin",
+      "started": "Battle-Born, Gray-Mane, Black-Briar, Silver-Blood: the great families of Skyrim agree on nothing, except that each of them keeps a duck at home. I should pay them a visit.",
+      "completed": "I have collected the four ducks of the great clans. They get along better than their owners."
+    },
+    "war": {
+      "title": "Duckies: War and Empire",
+      "started": "The Legion, the Stormcloaks, the Thalmor and the Penitus Oculatus each have a duck on their side. Nobody will miss them in the middle of a war.",
+      "completed": "I have collected the four ducks of the war. Peace at last, at least in my bag."
+    },
+    "court": {
+      "title": "Duckies: Crown and Court",
+      "started": "A king, a noble, a bard and a crown from another age: some ducks clearly have a taste for high society.",
+      "completed": "I have collected the four ducks of the court. I am still waiting for my title."
+    },
+    "shadows": {
+      "title": "Duckies: Blades in the Shadows",
+      "started": "Killers, thieves and worse: these four ducks keep to the dark, close to those who do not like to be found.",
+      "completed": "I have collected the four ducks of the shadows. None of them heard me coming."
+    },
+    "hunters": {
+      "title": "Duckies: Monster Hunters",
+      "started": "Dawnguard, Vigilants, Silver Hand, Blades: where monsters are hunted, a duck is standing guard.",
+      "completed": "I have collected the four monster hunters. The night had better behave."
+    },
+    "night": {
+      "title": "Duckies: Creatures of the Night",
+      "started": "A vampire, a werewolf, a hagraven and a witch. Four ducks I would rather not meet after dark, and yet here I go.",
+      "completed": "I have collected the four creatures of the night. I only got bitten once."
+    },
+    "lore": {
+      "title": "Duckies: Magic and Lore",
+      "started": "Scholars, mages and monks have taken in four ducks. Who is teaching whom is still unclear.",
+      "completed": "I have collected the four ducks of magic and lore. They know a great deal, and say very little."
+    },
+    "peoples": {
+      "title": "Duckies: Peoples of Tamriel",
+      "started": "Four ducks came to Skyrim from far away: the Alik'r desert, Morrowind, the Orc strongholds and the island of Solstheim.",
+      "completed": "I have collected the four travellers. They have seen more of Tamriel than I have."
+    },
+    "sea": {
+      "title": "Duckies: Docks and Open Sea",
+      "started": "Pirates, merchants, smugglers and a horker: wherever there is water or cargo, a duck is never far.",
+      "completed": "I have collected the four ducks of the docks. My bag smells of fish."
+    },
+    "outcasts": {
+      "title": "Duckies: Outcasts",
+      "started": "The sick, the cannibal, the Forsworn and the cultist. Nobody wants these four ducks, which is reason enough to go and get them.",
+      "completed": "I have collected the four outcasts. They have a home now."
+    },
+    "wilds": {
+      "title": "Duckies: The Wilds",
+      "started": "Far from the cities, four ducks live in the woods and on the mountains of Skyrim. A good reason to go for a walk.",
+      "completed": "I have collected the four ducks of the wilds. The woods are quieter without them."
+    }
+  },
+  "menu": {
+    "PageQuests": "Quests",
+    "PageDucks": "Ducks",
+    "NotReady": "Counting the ducks... Close the menu and come back in a few seconds.",
+    "HeaderQuestMode": "Duck quests",
+    "QuestMode": "Quests and markers",
+    "QuestModeInfo": "Off: no-quest mode. Every quest of this mod leaves the journal, with its markers. Your choices below are kept, the Ducks page still counts what you find.",
+    "TrackAll": "Show every quest",
+    "TrackAllInfo": "Ticks the eleven quests. Each duck still to find gets its marker.",
+    "TrackNone": "Hide every quest",
+    "TrackNoneInfo": "Unticks the eleven quests.",
+    "HeaderTale": "World of Ducky",
+    "Unlock": "Collected ducks can be removed",
+    "UnlockInfo": "World of Ducky locks the ducks in your inventory until all of them are found. On: you can drop, store or display the ones you have. Your collection still counts them.",
+    "HideTale": "Hide the original markers",
+    "HideTaleInfo": "The quest of World of Ducky marks every duck at once. On: its objective is hidden and only the quests ticked here show markers. The collection and its rewards do not change.",
+    "HeaderStatus": "Collection",
+    "Found": "Ducks found",
+    "Version": "Version",
+    "HeaderQuests": "Quests shown",
+    "QuestInfo": "Ticked: the quest is in your journal, with a map and compass marker on each duck still to find. Applied when you close the menu.",
+    "Completed": "Completed",
+    "FoundState": "Found",
+    "DuckInfo": "A duck still to find shows the place where it waits, or the nearest named place."
+  }
+}
