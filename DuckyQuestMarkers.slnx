@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DuckyQuestMarkers/DuckyQuestMarkers.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DuckyQuestMarkers.Tests/DuckyQuestMarkers.Tests.csproj" />
+  </Folder>
+</Solution>

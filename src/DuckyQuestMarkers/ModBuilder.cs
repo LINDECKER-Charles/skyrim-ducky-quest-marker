@@ -1,0 +1,99 @@
+using DuckyQuestMarkers.Deployment;
+using DuckyQuestMarkers.Ducks;
+using DuckyQuestMarkers.Generation;
+using DuckyQuestMarkers.Packaging;
+using DuckyQuestMarkers.Papyrus;
+using DuckyQuestMarkers.Texts;
+using DuckyQuestMarkers.Verification;
+using Mutagen.Bethesda.Skyrim;
+
+namespace DuckyQuestMarkers;
+
+/// <summary>The commands: build, verify, package and deploy. Nothing leaves <c>work/</c> before it is verified.</summary>
+internal sealed class ModBuilder(Workspace workspace, ModEnvironment environment)
+{
+    private readonly DuckTable _table = DuckTable.Load(workspace.DuckTable);
+
+    /// <param name="recompile">Compile the scripts even when <c>dist/</c> holds scripts built from the current sources.</param>
+    public void Build(bool recompile)
+    {
+        var texts = ModTexts.LoadAll(workspace.TextsDirectory, _table);
+        Log.Step("Plugin et textes");
+        using (var original = SkyrimMod.CreateFromBinaryOverlay(environment.WorldOfDucky[0], SkyrimRelease.SkyrimSE))
+        {
+            Directories.Recreate(workspace.StagingDirectory);
+            var mod = new PluginBuilder(_table, WorldOfDucky.Resolve(original, _table), texts).Build();
+            StringTables.WritePlugin(mod, workspace.StagingDirectory, Path.Combine(workspace.WorkDirectory, "strings"));
+        }
+
+        ModLayout.AddMenuTranslations(workspace.StagingDirectory, texts);
+        Log.Step("Scripts Papyrus");
+        var compiled = ScriptCompiler.Prepare(workspace, environment.Game, [workspace.DistDirectory], recompile);
+        ModLayout.AddScripts(workspace.StagingDirectory, compiled, ScriptSources.Of(workspace));
+        Log.Info(compiled.Origin);
+
+        Log.Step("Vérification");
+        var result = Verify(workspace.StagingDirectory);
+        if (!result.Passed)
+        {
+            File.WriteAllText(workspace.StagedReport, result.Report());
+            throw new ModException($"Vérification en échec, dist/ inchangé. Détail : {workspace.StagedReport}");
+        }
+
+        ModLayout.Publish(workspace.StagingDirectory, workspace.DistDirectory);
+        File.WriteAllText(workspace.VerificationReport, result.Report());
+        Log.Ok($"Publié dans {workspace.DistDirectory}");
+    }
+
+    public VerificationResult VerifyPublished()
+    {
+        Log.Step("Vérification de dist/");
+        var result = Verify(workspace.DistDirectory);
+        return result.Passed ? result : throw new ModException("dist/ ne passe pas la vérification.");
+    }
+
+    public void Package()
+    {
+        var result = VerifyPublished();
+        if (!File.Exists(workspace.BannerPath))
+        {
+            throw new ModException($"{workspace.BannerPath} absent : bannière de l'installeur.");
+        }
+
+        Log.Step("Archive");
+        var archive = Path.Combine(workspace.ReleaseDirectory, ReleasePackager.ArchiveFileName);
+        var sha256 = ReleasePackager.Write(workspace.DistDirectory, result.Files, File.ReadAllBytes(workspace.BannerPath), archive);
+        Log.Ok($"{archive} ({new FileInfo(archive).Length:N0} octets, SHA-256 {sha256})");
+    }
+
+    public void Deploy()
+    {
+        var result = VerifyPublished();
+        Log.Step("Dépôt dans MO2");
+        var deployment = Mo2Deployer.Deploy(workspace.DistDirectory, result.Files, environment.Mo2.ModsDirectory);
+        Log.Ok($"{deployment.ModDirectory} : {deployment.Outcome}, {deployment.WrittenFiles.Count} fichier(s) écrit(s)");
+        Log.Info($"Reste à faire dans MO2 : actualiser (F5), activer « {ModInfo.Name} », garder {ModInfo.PluginFileName} après {WorldOfDucky.PluginFileName}.");
+    }
+
+    private VerificationResult Verify(string modDirectory)
+    {
+        var texts = ModTexts.LoadAll(workspace.TextsDirectory, _table);
+        var result = new ModVerifier(_table, texts, ScriptSources.Of(workspace), modDirectory).Verify(environment.WorldOfDucky, environment.Game.DataPath);
+        foreach (var check in result.Checks)
+        {
+            if (check.Passed)
+            {
+                Log.Ok($"{check.Name} ({check.Scope})");
+                continue;
+            }
+
+            Log.Error(check.Name);
+            foreach (var problem in check.Problems)
+            {
+                Log.Info($"- {problem}");
+            }
+        }
+
+        return result;
+    }
+}
