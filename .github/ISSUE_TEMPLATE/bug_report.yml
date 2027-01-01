@@ -1,0 +1,61 @@
+name: Bug report
+description: Markers missing, wrong or misbehaving
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game version
+      options:
+        - "1.5.97"
+        - 1.6.x (AE)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: world-of-ducky
+    attributes:
+      label: World of Ducky version or translation
+    validations:
+      required: true
+  - type: dropdown
+    id: manager
+    attributes:
+      label: Mod manager
+      options:
+        - MO2
+        - Vortex
+        - Manual
+        - Other
+  - type: textarea
+    id: mcm
+    attributes:
+      label: MCM settings
+      description: Ticked quests, "Quests and markers", "Collected ducks can be removed", "Hide the original markers".
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: log
+    attributes:
+      label: "Papyrus log lines containing `DuckyQM`"
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I loaded DuckyQuestMarkers.esp after World of Ducky.esp
