@@ -1,0 +1,12 @@
+{
+  "page": null,
+  "modId": null,
+  "files": {
+    "main": {
+      "fileId": null,
+      "displayName": "Ducky Quest Markers",
+      "archiveName": "DuckyQuestMarkers-{version}.zip",
+      "description": "docs/nexus/file-description.txt"
+    }
+  }
+}
