@@ -1,0 +1,1 @@
+Requires World of Ducky, SKSE64 and SkyUI. Load after World of Ducky.esp. Light plugin (ESL flag). English and French.
