@@ -61,7 +61,7 @@ class ParseTests(unittest.TestCase):
 
     def test_the_shipped_changelog_lists_changes_for_each_version(self):
         changes = read_changelog()
-        self.assertTrue(changes["1.0.0"])
+        self.assertTrue(changes["0.1.0"])
         self.assertTrue(all(line and "\n" not in line for lines in changes.values() for line in lines))
 
 

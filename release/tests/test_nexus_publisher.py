@@ -219,9 +219,9 @@ class TransportTests(unittest.TestCase):
 
 
 class CommandTests(unittest.TestCase):
-    """The shipped declaration and .github/CHANGELOG.md, with the version 1.0.0 they always describe."""
+    """The shipped declaration and .github/CHANGELOG.md, with the version 0.1.0 they always describe."""
 
-    def run_main(self, command, version="1.0.0", environ=None, archive_name=None, file="main"):
+    def run_main(self, command, version="0.1.0", environ=None, archive_name=None, file="main"):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         expected = read_declaration(file).archive_name_of(version) if file == "main" else "any.zip"
@@ -251,7 +251,7 @@ class CommandTests(unittest.TestCase):
         status, output, _, connected = self.run_main("check", file=None)
         self.assertEqual(status, 0)
         self.assertIn("Page Nexus Mods non déclarée", output)
-        self.assertIn("DuckyQuestMarkers-1.0.0.zip", output)
+        self.assertIn("DuckyQuestMarkers-0.1.0.zip", output)
         self.assertIn("la page à créer", output)
         self.assertEqual(connected, [])
 
@@ -284,7 +284,7 @@ class CommandTests(unittest.TestCase):
             status, _, errors, connected = self.run_main("publish", environ={"NEXUS_API_KEY": SECRET},
                                                          archive_name="DuckyQuestMarkers-0.9.0.zip")
         self.assertEqual(status, 1)
-        self.assertIn("DuckyQuestMarkers-1.0.0.zip", errors)
+        self.assertIn("DuckyQuestMarkers-0.1.0.zip", errors)
         self.assertNotIn(SECRET, errors)
         self.assertEqual(connected, [])
 
