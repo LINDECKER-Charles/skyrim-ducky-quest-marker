@@ -31,6 +31,9 @@ internal static class StringTables
                 MastersListOrdering = MastersListOrderingOption.NoCheck,
                 NextFormID = NextFormIDOption.NoCheck,
                 StringsWriter = strings,
+
+                // Texts are numbered in writing order: in parallel, two builds of the same sources would differ.
+                Parallel = new ParallelWriteParameters { MaxDegreeOfParallelism = 1 },
             });
         }
 
