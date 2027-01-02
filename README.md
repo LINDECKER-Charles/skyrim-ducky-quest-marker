@@ -10,9 +10,6 @@ Journal quests for [World of Ducky](https://www.nexusmods.com/skyrimspecialediti
 Special Edition. The 44 collectible ducks are split into 11 quests of 4 ducks, by theme. Tick a quest in the menu: it
 enters your journal, with a map and compass marker on each duck still to find.
 
-> **Version 0.1.0, not yet tested in game.** Its files are checked, its behaviour in a playthrough is not. Keep a save from
-> before the installation. Version 1.0.0 will follow those tests.
-
 ## Features
 
 - 11 quests of 4 ducks, each shown or hidden on its own.

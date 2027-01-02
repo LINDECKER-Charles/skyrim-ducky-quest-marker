@@ -18,6 +18,10 @@ nouvelle.
 - Publier d'abord une **0.1.0 sur GitHub**. Elle deviendra la **1.0.0 une fois testée en jeu et validée**.
 - La page Nexus attendra, beaucoup plus tard.
 
+### Passage en 1.0.0 (2027-01-02)
+
+- Mod validé en jeu : il peut passer en **1.0.0**.
+
 ## Choix de réalisation
 
 Faits pendant le développement pour répondre à ces demandes. Ils n'ont pas été arbitrés par le mainteneur et restent
@@ -50,4 +54,13 @@ Les lieux sont dans les propriétés d'un script, donc figés dans les sauvegard
 
 ## Essais en jeu
 
-Aucun à ce jour. La liste à dérouler est dans [nexus/README.md](nexus/README.md). Les contrôles de `docs/verification.md` portent sur les fichiers.
+La liste complète est dans [nexus/README.md](nexus/README.md) ; seuls les points rapportés ci-dessous y sont cochés. Les
+contrôles de `docs/verification.md` portent sur les fichiers.
+
+### 0.1.0, partie en cours (rapporté le 2027-01-02)
+
+- Constaté par le mainteneur : les quêtes s'affichent ; le menu annonce trois canards trouvés, et ce sont les bons. Il
+  voulait vérifier que les canards déjà ramassés comptent même sortis de l'inventaire.
+- Relevé dans sa dernière sauvegarde, du 2027-01-01 à 17:22, antérieure à l'installation : le compteur de World of Ducky
+  vaut 3, et les trois repères modifiés sont ceux de Ducky (Rivebois), Richy (Palais bleu) et Helsy (Hall of the
+  Vigilant). Le compte suit donc l'état de World of Ducky, pas seulement l'inventaire.

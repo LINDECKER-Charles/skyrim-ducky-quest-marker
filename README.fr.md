@@ -11,9 +11,6 @@ Skyrim Special Edition. Les 44 canards à collectionner sont répartis en 11 qu�
 quête dans le menu : elle entre dans votre journal, avec un marqueur sur la carte et la boussole pour chaque canard
 encore à trouver.
 
-> **Version 0.1.0, pas encore testée en jeu.** Ses fichiers sont contrôlés, son comportement en partie ne l'est pas.
-> Gardez une sauvegarde d'avant l'installation. La version 1.0.0 suivra ces essais.
-
 ## Fonctionnalités
 
 - 11 quêtes de 4 canards, affichées ou masquées une par une.
